@@ -384,7 +384,12 @@
     for (const b of playbarButtons) if (b._el && !b._el.isConnected && rightBox) rightBox.insertBefore(b._el, rightBox.firstChild);
     for (const w of playbarWidgets) if (w._el && !w._el.isConnected && widgetHost) widgetHost.appendChild(w._el);
   }
-  new MutationObserver(() => { if (playbarButtons.size || playbarWidgets.size) attachPlaybar(); }).observe(document.documentElement, { childList: true, subtree: true });
+  let pbQueued = false;
+  new MutationObserver(() => {
+    if (pbQueued || !(playbarButtons.size || playbarWidgets.size)) return;
+    pbQueued = true;
+    requestAnimationFrame(() => { pbQueued = false; attachPlaybar(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
   class PlaybarItem {
     constructor(set, label, icon, onClick = () => {}, disabled = false, active = false, registerOnCreate = true) {
       this._set = set; this._label = label; this._icon = icon; this.onClick = onClick; this._disabled = disabled; this._active = active;

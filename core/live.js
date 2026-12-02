@@ -18,9 +18,9 @@ html.zest-live.encore-dark-theme,html.zest-live.encore-dark-theme .encore-base-s
   --background-highlight:rgba(var(--spice-rgb-text,255,255,255),.09) !important;
   --background-press:rgba(var(--spice-rgb-text,255,255,255),.05) !important}
 html.zest-live #Desktop_LeftSidebar_Id>nav>div,html.zest-live #main-view .main-view-container,html.zest-live #Desktop_PanelContainer_Id,
-html.zest-live aside[data-testid="now-playing-bar"]{background:rgba(var(--spice-rgb-main,18,18,18),var(--zest-glass,.42)) !important;
-  -webkit-backdrop-filter:blur(var(--zest-glass-blur,22px)) saturate(1.25);backdrop-filter:blur(var(--zest-glass-blur,22px)) saturate(1.25);
-  border:1px solid rgba(255,255,255,.08)}
+html.zest-live aside[data-testid="now-playing-bar"]{background:rgba(var(--spice-rgb-main,18,18,18),var(--zest-glass,.7)) !important;border:1px solid rgba(255,255,255,.08)}
+/* no live backdrop blur by default: blurring over an animated background redraws the blur every frame (laggy).
+   The "Frosted glass" snippet turns it back on for fast PCs. */
 html.zest-live #Desktop_LeftSidebar_Id{background:transparent !important}
 html.zest-live aside[data-testid="now-playing-bar"]{border-radius:16px}`;
   const style = document.createElement("style");
@@ -157,9 +157,9 @@ col+=(hash12(gl_FragCoord.xy+fract(uClock*7.0)*97.0)-0.5)*(3.0/255.0)*smoothstep
             if (p.y > H + 30) Object.assign(p, make(-20)); if (p.y < -30) Object.assign(p, make(H + 20));
             if (p.x < -30) p.x = W + 20; if (p.x > W + 30) p.x = -20;
             c.save(); c.translate(p.x, p.y); c.rotate(kind === "petals" ? p.rot : 0);
-            if (kind === "hearts") { const a = 0.35 + 0.35 * Math.sin(t * 1.5 + p.ph); c.fillStyle = rgba(p.c, a); c.shadowColor = rgba(p.c, 0.8); c.shadowBlur = 12; heart(0, 0, 18 * p.s); }
+            if (kind === "hearts") { const a = 0.35 + 0.35 * Math.sin(t * 1.5 + p.ph); c.fillStyle = rgba(p.c, a * 0.18); heart(-3 * p.s, -3 * p.s, 24 * p.s); c.fillStyle = rgba(p.c, a); heart(0, 0, 18 * p.s); }
             else if (kind === "petals") { c.fillStyle = rgba(p.c, 0.75); c.beginPath(); c.ellipse(0, 0, 7 * p.s, 4 * p.s, 0, 0, 6.283); c.fill(); c.fillStyle = rgba([255, 255, 255], 0.25); c.beginPath(); c.ellipse(-2 * p.s, -1 * p.s, 3 * p.s, 1.5 * p.s, 0, 0, 6.283); c.fill(); }
-            else if (kind === "fireflies") { const a = Math.max(0, Math.sin(t * 1.2 + p.ph)); c.fillStyle = rgba(p.c, a * 0.9); c.shadowColor = rgba(p.c, 1); c.shadowBlur = 14; c.beginPath(); c.arc(0, 0, 2.2 * p.s, 0, 6.283); c.fill(); }
+            else if (kind === "fireflies") { const a = Math.max(0, Math.sin(t * 1.2 + p.ph)); c.fillStyle = rgba(p.c, a * 0.16); c.beginPath(); c.arc(0, 0, 9 * p.s, 0, 6.283); c.fill(); c.fillStyle = rgba(p.c, a * 0.9); c.beginPath(); c.arc(0, 0, 2.2 * p.s, 0, 6.283); c.fill(); }
             else { c.fillStyle = rgba(p.c, 0.5 + 0.4 * p.s / 1.4); c.beginPath(); c.arc(0, 0, 2.6 * p.s, 0, 6.283); c.fill(); }
             if (kind === "hearts" && Math.sin(t * 3 + p.ph * 7) > 0.97) { c.fillStyle = "rgba(255,255,255,.9)"; c.fillRect(14 * p.s, -4, 2, 2); }
             c.restore();
@@ -195,14 +195,17 @@ col+=(hash12(gl_FragCoord.xy+fract(uClock*7.0)*97.0)-0.5)*(3.0/255.0)*smoothstep
           const sg = c.createLinearGradient(0, cy - R, 0, cy + R); sg.addColorStop(0, rgba(sun1, 1)); sg.addColorStop(1, rgba(sun2, 1));
           c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.clip(); c.fillStyle = sg; c.fillRect(cx - R, cy - R, R * 2, R * 2);
           c.fillStyle = rgba(sky2, 1); for (let i = 0; i < 7; i++) { const y = cy + R * 0.1 + i * R * 0.13, hgt = 2 + i * 1.6; c.fillRect(cx - R, y, R * 2, hgt); } c.restore();
-          c.shadowColor = rgba(sun2, 0.8); c.shadowBlur = 40; c.strokeStyle = rgba(sun2, 0.0); c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.stroke(); c.shadowBlur = 0;
+          const halo = c.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.6); halo.addColorStop(0, rgba(sun2, 0.35)); halo.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = halo; c.fillRect(cx - R * 1.6, cy - R * 1.6, R * 3.2, R * 3.2);
           c.fillStyle = "#07010f"; c.fillRect(0, hz, W, H - hz);
-          c.strokeStyle = rgba(grid, 0.75); c.lineWidth = 1.4; c.shadowColor = rgba(grid, 1); c.shadowBlur = 8;
+          // glow = a wide faint line under a thin bright one (much cheaper than canvas shadows)
           const off = (t * 0.6) % 1;
-          for (let i = 0; i < 18; i++) { const z = (i + off) / 18, y = hz + (H - hz) * z * z; c.globalAlpha = z; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
-          c.globalAlpha = 1;
-          for (let i = -14; i <= 14; i++) { c.beginPath(); c.moveTo(cx + i * W * 0.012, hz); c.lineTo(cx + i * W * 0.14, H); c.stroke(); }
-          c.shadowBlur = 0;
+          for (const [lw, a] of [[5, 0.18], [1.4, 0.8]]) {
+            c.strokeStyle = rgba(grid, a); c.lineWidth = lw;
+            c.beginPath();
+            for (let i = 0; i < 18; i++) { const z = (i + off) / 18, y = hz + (H - hz) * z * z; c.moveTo(0, y); c.lineTo(W, y); }
+            for (let i = -14; i <= 14; i++) { c.moveTo(cx + i * W * 0.012, hz); c.lineTo(cx + i * W * 0.14, H); }
+            c.stroke();
+          }
         },
       };
     },
@@ -236,9 +239,8 @@ col+=(hash12(gl_FragCoord.xy+fract(uClock*7.0)*97.0)-0.5)*(3.0/255.0)*smoothstep
         resize(w, h) { W = w; H = h; blobs = Array.from({ length: 7 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: rnd(0.15, 0.3), sx: rnd(0.02, 0.06), sy: rnd(0.03, 0.08), p: rnd(0, 6), c: cols[i % cols.length] })); },
         draw(t) {
           c.fillStyle = rgba(bg, 1); c.fillRect(0, 0, W, H);
-          c.filter = "blur(40px)";
-          for (const b of blobs) { const x = W * (0.5 + 0.45 * Math.sin(t * b.sx + b.p)), y = H * (0.5 + 0.45 * Math.sin(t * b.sy + b.p * 1.7)), r = Math.min(W, H) * b.r; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(b.c, 0.9)); g.addColorStop(1, rgba(b.c, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); }
-          c.filter = "none";
+          // soft radial gradients already look blurred; no canvas filter (that was very slow)
+          for (const b of blobs) { const x = W * (0.5 + 0.45 * Math.sin(t * b.sx + b.p)), y = H * (0.5 + 0.45 * Math.sin(t * b.sy + b.p * 1.7)), r = Math.min(W, H) * b.r * 1.3; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(b.c, 0.85)); g.addColorStop(0.5, rgba(b.c, 0.35)); g.addColorStop(1, rgba(b.c, 0)); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
         },
       };
     },
@@ -257,11 +259,13 @@ col+=(hash12(gl_FragCoord.xy+fract(uClock*7.0)*97.0)-0.5)*(3.0/255.0)*smoothstep
 
   // ------------------------------------------------------------ engine
   let canvas = null, ctx2d = null, scene = null, lull = null, raf = 0, last = 0, t = 0, active = null, mediaEl = null, dimEl = null, mediaUrl = "", paletteTimer = 0;
-  const FRAME = 1000 / 30;
+  // 24 fps is smooth for slow ambient motion; drop to 10 fps when Spotify isn't the focused window
+  const FRAME = 1000 / 24, FRAME_IDLE = 1000 / 10;
+  const SCALE_2D = 0.75; // 2D scenes draw at 75% resolution (the browser upscales; motion hides the softness)
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    if (document.hidden || now - last < FRAME - 2) return;
+    if (document.hidden || now - last < (document.hasFocus() ? FRAME : FRAME_IDLE) - 2) return;
     const dt = Math.min(0.1, (now - (last || now)) / 1000);
     last = now; t += dt;
     if (lull) lull.draw(t, dt, active || {});
@@ -270,8 +274,8 @@ col+=(hash12(gl_FragCoord.xy+fract(uClock*7.0)*97.0)-0.5)*(3.0/255.0)*smoothstep
   function sizeCanvas() {
     if (!canvas) return;
     const w = innerWidth, h = innerHeight;
-    if (lull) lull.resize(w * 0.5, h * 0.5); // shader renders at half resolution, browser upscales (soft anyway)
-    else if (scene) { canvas.width = w; canvas.height = h; scene.resize(w, h); }
+    if (lull) lull.resize(w * 0.4, h * 0.4); // the shader is soft anyway: 40% resolution, browser upscales
+    else if (scene) { canvas.width = Math.round(w * SCALE_2D); canvas.height = Math.round(h * SCALE_2D); ctx2d.setTransform(SCALE_2D, 0, 0, SCALE_2D, 0, 0); scene.resize(w, h); }
   }
   addEventListener("resize", sizeCanvas);
 
@@ -303,8 +307,9 @@ html.zest-live.encore-dark-theme .encore-bright-accent-set{--background-base:${h
       if (!active.colors) active.colors = [v("--spice-button"), v("--spice-notification"), v("--spice-button-active")].filter(Boolean);
     }
     document.documentElement.classList.add("zest-live");
-    const glass = active.scene === "image" ? bgSettings().glass : active.glass ?? 45;
-    document.documentElement.style.setProperty("--zest-glass", String(Math.max(0.05, Math.min(0.95, glass / 100))));
+    // panels stay fairly solid so text is readable without (laggy) blur; "Your Background" uses its own slider
+    const glass = active.scene === "image" ? bgSettings().glass / 100 : Math.max(0.68, Math.min(0.95, (active.glass ?? 45) / 100 + 0.3));
+    document.documentElement.style.setProperty("--zest-glass", String(Math.max(0.05, Math.min(0.95, glass))));
     if (active.scene === "image") return startMedia();
     canvas = document.createElement("canvas");
     canvas.id = "zest-live";

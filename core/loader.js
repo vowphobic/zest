@@ -344,7 +344,13 @@ body,.Root__top-container,[data-testid="root"]>div,#global-nav-bar{background-co
       ".zest-topbar-btn.zest-nav-btn:hover{color:var(--text-base,#fff);background:var(--background-elevated-highlight,#2a2a2a);transform:scale(1.04)}" +
       ".zest-topbar-btn.zest-nav-btn svg{width:24px;height:24px}";
     document.head.appendChild(style);
-    new MutationObserver(() => Zest.topbar._buttons.length && Zest.topbar._attach()).observe(document.body, { childList: true, subtree: true });
+    // Spotify changes the page constantly; re-check our buttons at most once per frame
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued || !Zest.topbar._buttons.length) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; Zest.topbar._attach(); });
+    }).observe(document.body, { childList: true, subtree: true });
     Zest.topbar._attach();
     // Give Spotify a few seconds to draw its top bar before falling back to the floating bar.
     setTimeout(() => { Zest.topbar._allowFloat = true; Zest.topbar._attach(); }, 5000);

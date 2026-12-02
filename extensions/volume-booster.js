@@ -65,7 +65,9 @@
     const vol = document.querySelector('aside[data-testid="now-playing-bar"] [data-testid="volume-bar"]');
     if (vol && vol.parentElement) vol.parentElement.insertBefore(btn, vol);
   }
-  new MutationObserver(attach).observe(document.body, { childList: true, subtree: true });
+  let queued = false;
+  new MutationObserver(() => { if (queued || btn.isConnected) return; queued = true; requestAnimationFrame(() => { queued = false; attach(); }); })
+    .observe(document.body, { childList: true, subtree: true });
   attach(); paint();
 
   async function step(dir, wrap) {

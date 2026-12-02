@@ -1,0 +1,12 @@
+/*
+ @name Frosted Glass (live themes)
+ @description Blurs the animated background behind the panels on live themes. Looks great but uses more graphics power; leave off if Spotify feels slow.
+*/
+html.zest-live #Desktop_LeftSidebar_Id > nav > div,
+html.zest-live #main-view .main-view-container,
+html.zest-live #Desktop_PanelContainer_Id,
+html.zest-live aside[data-testid="now-playing-bar"] {
+  background: rgba(var(--spice-rgb-main, 18, 18, 18), 0.45) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}

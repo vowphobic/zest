@@ -49,8 +49,6 @@ aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] { border-ra
 [data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 14px !important; }
 #main-view [role="group"] {
   transition: transform 260ms var(--lull-ease), box-shadow 260ms var(--lull-ease) !important;
-  transform-style: preserve-3d;
-  will-change: transform;
 }
 #main-view [role="group"]:hover { box-shadow: 0 16px 36px rgba(10, 0, 25, 0.45); }
 
