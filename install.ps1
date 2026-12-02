@@ -39,10 +39,14 @@
   New-Item -ItemType Directory -Force $tmp | Out-Null
   try {
     $zip = Join-Path $tmp 'zest.zip'
+    $commit = $null
     if ($env:ZEST_ZIP) { Say "using local package $env:ZEST_ZIP"; Copy-Item $env:ZEST_ZIP $zip }
     else {
-      $url = "https://github.com/$repo/archive/refs/heads/$branch.zip"
-      Say "downloading Zest from github.com/$repo ..."
+      # Look up the newest version first and download exactly that one (the plain
+      # "branch.zip" link can be cached by GitHub and hand out an older copy).
+      try { $commit = Invoke-RestMethod -UseBasicParsing "https://api.github.com/repos/$repo/commits/$branch" -Headers @{ 'User-Agent' = 'zest-installer' } } catch { $commit = $null }
+      $url = if ($commit -and $commit.sha) { "https://codeload.github.com/$repo/zip/$($commit.sha)" } else { "https://github.com/$repo/archive/refs/heads/$branch.zip" }
+      Say ("downloading Zest from github.com/$repo" + $(if ($commit) { " (version $($commit.sha.Substring(0, 7)))" } else { '' }) + ' ...')
       Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
     }
     Expand-Archive -Path $zip -DestinationPath (Join-Path $tmp 'x') -Force
@@ -55,13 +59,11 @@
     Copy-Item (Join-Path $src.DirectoryName '*') $app -Recurse -Force
     Get-ChildItem $app -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
     # remember exactly which GitHub version this is, so Zest can tell when there's a newer one
-    if (-not $env:ZEST_ZIP) {
-      try {
-        $c = Invoke-RestMethod -UseBasicParsing "https://api.github.com/repos/$repo/commits/$branch" -Headers @{ 'User-Agent' = 'zest-installer' }
-        [ordered]@{ repo = $repo; branch = $branch; sha = $c.sha; message = ($c.commit.message -split "`n")[0]; installedAt = (Get-Date).ToString('o') } |
-          ConvertTo-Json | Set-Content (Join-Path $app 'installed.json') -Encoding UTF8
-      } catch { Say "couldn't read the version number from GitHub (update checks will be skipped)" 'Yellow' }
-    }
+    # (only when we know exactly which version was downloaded)
+    if ($commit -and $commit.sha) {
+      [ordered]@{ repo = $repo; branch = $branch; sha = $commit.sha; message = (($commit.commit.message -split "`n")[0]).Trim([char]0xFEFF); installedAt = (Get-Date).ToString('o') } |
+        ConvertTo-Json | Set-Content (Join-Path $app 'installed.json') -Encoding UTF8
+    } elseif (-not $env:ZEST_ZIP) { Say "couldn't read the version number from GitHub (update checks will be skipped)" 'Yellow' }
     Say "installed to $app"
   } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
