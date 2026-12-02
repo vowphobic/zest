@@ -1,0 +1,5 @@
+/*
+ @name Bigger Play Button
+ @description Makes the play/pause button in the player bar larger.
+*/
+[data-testid="control-button-playpause"] { transform: scale(1.25); }

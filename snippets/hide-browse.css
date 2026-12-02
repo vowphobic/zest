@@ -1,0 +1,5 @@
+/*
+ @name Hide Browse Button
+ @description Removes the Browse button next to the search bar.
+*/
+[data-testid="browse-button"] { display: none !important; }

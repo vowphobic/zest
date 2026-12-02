@@ -1,0 +1,1 @@
+{ "name": "Northern Lights", "description": "Curtains of aurora light waving slowly across a dark arctic sky.", "author": "Zest", "tags": ["Live", "Aurora", "Glow"], "live": { "scene": "aurora", "useScheme": true, "glass": 40 } }

@@ -1,0 +1,5 @@
+/*
+ @name Accent Play Button
+ @description Colors the player-bar play button with your theme accent.
+*/
+[data-testid="control-button-playpause"] { background: var(--essential-bright-accent, #1ed760) !important; color: #000 !important; }

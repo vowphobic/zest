@@ -1,0 +1,5 @@
+/*
+ @name Hide Home Shortcuts
+ @description Removes the grid of quick shortcuts at the top of Home.
+*/
+section:has([data-testid="shortcut-image"]) { display: none !important; }

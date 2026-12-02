@@ -1,0 +1,55 @@
+/* ===== Minimal ===== one flat surface, hairline dividers, nothing extra */
+
+[data-testid="root"] > div {
+  gap: 0 !important;
+  padding: 0 !important;
+}
+#Desktop_LeftSidebar_Id,
+#Desktop_LeftSidebar_Id > nav > div,
+#main-view,
+#main-view .main-view-container,
+#Desktop_PanelContainer_Id {
+  border-radius: 0 !important;
+  background: var(--spice-main) !important;
+}
+
+/* hairline dividers instead of gaps */
+#global-nav-bar {
+  border-bottom: 1px solid rgba(var(--spice-rgb-text), 0.08);
+}
+#Desktop_LeftSidebar_Id {
+  border-right: 1px solid rgba(var(--spice-rgb-text), 0.08);
+}
+#Desktop_PanelContainer_Id {
+  border-left: 1px solid rgba(var(--spice-rgb-text), 0.08);
+}
+[data-testid="root"] > div > div:has(> aside[data-testid="now-playing-bar"]) {
+  border-top: 1px solid rgba(var(--spice-rgb-text), 0.08);
+}
+
+/* hide the extra top-bar buttons */
+[data-testid="whats-new-feed-button"],
+[data-testid="friend-activity-button"] {
+  display: none !important;
+}
+
+/* flat covers, no shadows */
+[data-testid="card-image"],
+[data-testid="entity-image"],
+[data-testid="shortcut-image"],
+[data-testid="cover-art-image"] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* headers without the colorful gradient wash */
+#main-view .main-view-container__scroll-node-child > div > div:first-child[style*="background"] {
+  background: none !important;
+}
+
+/* quieter headings */
+#main-view h1,
+#main-view h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}

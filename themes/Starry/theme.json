@@ -1,0 +1,1 @@
+{ "name": "Starry", "description": "A clear night sky behind glass panels: thousands of twinkling stars, a soft nebula glow and shooting stars every few seconds.", "author": "Zest", "tags": ["Live", "Space", "Stars"], "live": { "scene": "stars", "useScheme": true, "glass": 40 } }

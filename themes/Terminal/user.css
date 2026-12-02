@@ -1,0 +1,26 @@
+/* Terminal: code font everywhere + subtle scanlines and glow. */
+
+body, button, input, textarea, h1, h2, h3, p, span, a, div {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace !important;
+  letter-spacing: 0.01em;
+}
+
+/* faint scanlines over the whole app (clicks pass straight through) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+}
+
+/* soft glow on headings */
+h1, h2 {
+  text-shadow: 0 0 8px rgba(var(--spice-rgb-text), 0.45);
+}
+
+::selection {
+  background: var(--spice-text);
+  color: var(--spice-main);
+}

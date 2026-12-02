@@ -1,0 +1,6 @@
+/*
+ @name Hover Zoom Cards
+ @description Covers gently zoom in when you point at them.
+*/
+[data-testid="card-image"] { transition: transform .25s ease; }
+[role="group"]:hover [data-testid="card-image"] { transform: scale(1.05); }

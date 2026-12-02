@@ -1,0 +1,7 @@
+{
+  "name": "Glass",
+  "description": "The album art of the song that's playing becomes a blurred backdrop for the whole app, with frosted-glass panels on top.",
+  "author": "Zest",
+  "tags": ["Blur", "Album art", "Animated"],
+  "liveSwitch": true
+}

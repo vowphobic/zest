@@ -1,0 +1,5 @@
+/*
+ @name Hide What's New Button
+ @description Removes the bell (What's New) button from the top bar.
+*/
+[data-testid="whats-new-feed-button"] { display: none !important; }

@@ -1,0 +1,4 @@
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 16px !important; }
+[data-testid="root"] > div { gap: 10px !important; padding: 8px 10px 10px !important; }#main-view h1, #main-view h2 { text-shadow: 0 0 18px rgba(var(--spice-rgb-button), 0.45); }
+[data-testid="play-button"] { box-shadow: 0 0 22px rgba(var(--spice-rgb-button), 0.6) !important; }
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] { border-radius: 50% !important; box-shadow: 0 0 18px rgba(var(--spice-rgb-tint, 200, 210, 255), 0.4); }

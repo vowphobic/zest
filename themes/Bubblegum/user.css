@@ -1,0 +1,13 @@
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 28px !important; }
+[data-testid="root"] > div { gap: 12px !important; padding: 10px 12px 12px !important; }
+#Desktop_LeftSidebar_Id > nav > div, #main-view .main-view-container, #Desktop_PanelContainer_Id { box-shadow: 0 0 0 2px rgba(var(--spice-rgb-button), 0.25), 0 12px 40px rgba(var(--spice-rgb-button), 0.18) !important; }
+aside[data-testid="now-playing-bar"] { border-radius: 999px !important; width: min(1040px, 100%); margin: 0 auto; padding: 0 16px; box-shadow: 0 0 0 2px rgba(var(--spice-rgb-button), 0.3), 0 10px 30px rgba(var(--spice-rgb-button), 0.25) !important; }
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 20px !important; }
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] { border-radius: 50% !important; }
+#main-view [role="group"] { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+#main-view [role="group"]:hover { transform: scale(1.04) rotate(-1deg); }
+#main-view h1, #main-view h2 { text-shadow: 0 0 16px rgba(var(--spice-rgb-button), 0.55); }
+[data-testid="play-button"], [data-testid="control-button-playpause"] { box-shadow: 0 0 20px rgba(var(--spice-rgb-button), 0.65) !important; }
+button, input, [role="checkbox"] { border-radius: 999px; }
+::selection { background: rgba(var(--spice-rgb-button), 0.45); }
+::-webkit-scrollbar-thumb { background-color: rgba(var(--spice-rgb-button), 0.45) !important; border-radius: 999px !important; }

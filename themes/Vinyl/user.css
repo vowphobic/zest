@@ -1,0 +1,83 @@
+/* ===== Vinyl =====
+   theme.js adds html.zest-playing while music plays; the record only spins then. */
+
+/* ---- the record in the player bar ---- */
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-container"] {
+  position: relative;
+  border-radius: 50% !important;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #111, 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] {
+  border-radius: 50% !important;
+  animation: zest-vinyl-spin 4s linear infinite;
+  animation-play-state: paused;
+}
+html.zest-playing aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] {
+  animation-play-state: running;
+}
+/* grooves */
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-container"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+/* centre hole */
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-container"]::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--spice-player);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+@keyframes zest-vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- record-shop typography ---- */
+h1, h2,
+[data-testid="component-shelf"] h2,
+[data-testid="entity-title"] {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+/* album covers on shelves look like sleeves: square, with an edge */
+[data-testid="card-image"] {
+  border-radius: 2px !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* warm paper-grain over the panels */
+#main-view .main-view-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: radial-gradient(rgba(255, 240, 210, 0.9) 0.5px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+#main-view .main-view-container {
+  position: relative;
+}
+
+/* panel edges like wood trim */
+#Desktop_LeftSidebar_Id,
+#main-view,
+#Desktop_PanelContainer_Id {
+  box-shadow: inset 0 0 0 1px rgba(var(--spice-rgb-button), 0.12);
+  border-radius: 10px;
+}

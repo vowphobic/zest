@@ -1,0 +1,5 @@
+/*
+ @name Transparent Top Bar
+ @description Lets the top bar blend into the background.
+*/
+#global-nav-bar { background: transparent !important; }

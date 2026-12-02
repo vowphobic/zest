@@ -1,0 +1,1 @@
+{ "name": "Fireflies", "description": "A dark forest night lit by drifting, softly blinking fireflies.", "author": "Zest", "tags": ["Live", "Nature", "Calm"], "live": { "scene": "fireflies", "useScheme": true, "glass": 45 } }

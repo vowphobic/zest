@@ -1,0 +1,6 @@
+/*
+ @name Thicker Progress Bar
+ @description Makes the song progress bar and volume bar easier to see and grab.
+*/
+[data-testid="progress-bar"] { --progress-bar-height: 8px !important; height: 8px !important; }
+[data-testid="progress-bar"] > div, [data-testid="progress-bar-background"] { height: 8px !important; border-radius: 4px !important; }

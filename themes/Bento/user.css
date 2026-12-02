@@ -1,0 +1,8 @@
+#main-view section[data-testid="component-shelf"] {
+  margin: 0 0 16px !important; padding: 16px 16px 6px !important; border-radius: 18px;
+  background: var(--spice-card); box-shadow: inset 0 0 0 1px rgba(var(--spice-rgb-text), 0.06);
+}
+#main-view section[data-testid="component-shelf"] h2 { font-size: 1.2rem !important; }
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 12px !important; }
+[data-testid="root"] > div { gap: 10px !important; padding: 10px !important; }
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 18px !important; }

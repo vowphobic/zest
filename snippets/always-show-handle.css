@@ -1,0 +1,5 @@
+/*
+ @name Always Show Seek Handle
+ @description Shows the round handle on the progress bar all the time, not only on hover.
+*/
+[data-testid="progress-bar-handle"] { opacity: 1 !important; visibility: visible !important; }

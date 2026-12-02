@@ -1,0 +1,50 @@
+/* ===== Compact ===== tight spacing so more fits on screen */
+
+[data-testid="root"] > div {
+  gap: 3px !important;
+  padding: 3px !important;
+}
+#Desktop_LeftSidebar_Id,
+#Desktop_LeftSidebar_Id > nav > div,
+#main-view,
+#main-view .main-view-container,
+#Desktop_PanelContainer_Id {
+  border-radius: 4px !important;
+}
+
+/* slimmer top bar */
+#global-nav-bar {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+#global-nav-bar button,
+form[role="search"] {
+  transform: scale(0.92);
+}
+
+/* slimmer player bar */
+aside[data-testid="now-playing-bar"] {
+  transform: scale(0.94);
+  transform-origin: center bottom;
+}
+
+/* tighter cards */
+[data-testid="card-image"],
+[data-testid="entity-image"],
+[data-testid="shortcut-image"] {
+  border-radius: 3px !important;
+}
+[data-testid="grid-container"],
+[data-testid="component-shelf"] [data-testid="grid-container"] {
+  gap: 10px !important;
+}
+
+/* smaller section titles */
+#main-view h2 {
+  font-size: 1.25rem !important;
+}
+
+/* smaller library cover art */
+#Desktop_LeftSidebar_Id [role="row"] img {
+  border-radius: 2px !important;
+}

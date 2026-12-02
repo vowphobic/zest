@@ -1,0 +1,76 @@
+/* ===== LULL =====
+   Lull's design language on Spotify. The live backdrop comes from Zest's "lull" scene
+   (album-tinted); --zest-album-1 / --zest-album-2 follow the current song. */
+
+:root {
+  --lull-a: var(--zest-album-1, var(--spice-button));
+  --lull-b: var(--zest-album-2, var(--spice-notification));
+  --lull-radius: 22px;
+  --lull-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body, button, input {
+  font-family: "Inter Variable", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* roomy layout, big soft corners */
+[data-testid="root"] > div { gap: 12px !important; padding: 10px 12px 12px !important; }
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div,
+#main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id {
+  border-radius: var(--lull-radius) !important;
+}
+#Desktop_LeftSidebar_Id > nav > div, #main-view .main-view-container, #Desktop_PanelContainer_Id {
+  box-shadow: 0 18px 50px rgba(10, 0, 25, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+/* island player: floating glass pill */
+aside[data-testid="now-playing-bar"] {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+  border-radius: 999px !important;
+  box-shadow: 0 14px 40px rgba(10, 0, 25, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] { border-radius: 14px !important; }
+
+/* glowing gradient progress bar */
+[data-testid="playback-progressbar"] [data-testid="progress-bar"] > div > div,
+[data-testid="playback-progressbar"] .x-progressBar-fillColor {
+  background: linear-gradient(90deg, var(--lull-b), var(--lull-a)) !important;
+  box-shadow: 0 0 12px var(--lull-a);
+}
+
+/* play buttons glow with the album colour */
+[data-testid="play-button"], [data-testid="control-button-playpause"] {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--lull-a) 60%, transparent) !important;
+}
+
+/* cards: glass, rounded, lift + tilt (tilt is driven by theme.js) */
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 14px !important; }
+#main-view [role="group"] {
+  transition: transform 260ms var(--lull-ease), box-shadow 260ms var(--lull-ease) !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#main-view [role="group"]:hover { box-shadow: 0 16px 36px rgba(10, 0, 25, 0.45); }
+
+/* headings with a faint album glow */
+#main-view h1, #main-view h2 { text-shadow: 0 0 24px color-mix(in srgb, var(--lull-a) 35%, transparent); }
+
+/* pill chips and search */
+form[role="search"] input { border-radius: 999px !important; background: rgba(255, 255, 255, 0.075) !important; }
+
+/* Zest pop-ups and messages become a Dynamic-Island-style pill at the top */
+#zest-popup {
+  top: 14px !important; bottom: auto !important; left: 50% !important; right: auto !important;
+  transform: translate(-50%, -12px) !important; border-radius: 999px !important;
+  background: rgba(8, 4, 18, 0.82) !important; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14); padding: 8px 18px 8px 8px !important;
+}
+#zest-popup.show { transform: translate(-50%, 0) !important; }
+#zest-popup img { border-radius: 50% !important; }
+#zest-toast {
+  top: 14px !important; bottom: auto !important; border-radius: 999px !important;
+  background: rgba(8, 4, 18, 0.85) !important; color: #fff !important;
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.14);
+}

@@ -1,0 +1,8 @@
+{
+  "name": "LULL",
+  "description": "Lull's look inside Spotify: a live, slowly moving backdrop tinted by the album art, frosted-glass cards, glowing accents that follow each song, an island-style player and pop-ups, and cards that tilt toward your mouse.",
+  "author": "Zest",
+  "tags": ["Live", "Album colors", "Glass", "Lull"],
+  "liveSwitch": true,
+  "live": { "scene": "lull", "album": true, "stars": true, "intensity": 0.9, "glass": 38 }
+}

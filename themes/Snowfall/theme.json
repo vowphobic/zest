@@ -1,0 +1,1 @@
+{ "name": "Snowfall", "description": "Gentle snow falling past frosted glass. Cozy winter vibes.", "author": "Zest", "tags": ["Live", "Winter", "Calm"], "live": { "scene": "snow", "useScheme": true, "glass": 42 } }

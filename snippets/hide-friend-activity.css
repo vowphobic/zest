@@ -1,0 +1,5 @@
+/*
+ @name Hide Friend Activity Button
+ @description Removes the Friend Activity button from the top bar.
+*/
+[data-testid="friend-activity-button"] { display: none !important; }

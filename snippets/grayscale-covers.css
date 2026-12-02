@@ -1,0 +1,6 @@
+/*
+ @name Grayscale Until Hover
+ @description Album and playlist covers are black-and-white until you point at them.
+*/
+[data-testid="card-image"], [data-testid="shortcut-image"] { filter: grayscale(1); transition: filter .3s; }
+[role="group"]:hover [data-testid="card-image"], a:hover [data-testid="shortcut-image"], [data-testid="shortcut-image"]:hover { filter: none; }

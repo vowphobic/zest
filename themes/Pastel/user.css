@@ -1,0 +1,2 @@
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 18px !important; }
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 14px !important; }

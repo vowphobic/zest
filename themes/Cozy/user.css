@@ -1,0 +1,7 @@
+[data-testid="root"] > div { gap: 12px !important; padding: 12px !important; }
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 24px !important; }
+#Desktop_LeftSidebar_Id > nav > div, #main-view .main-view-container, #Desktop_PanelContainer_Id { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35) !important; }
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 18px !important; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] { border-radius: 12px !important; }
+aside[data-testid="now-playing-bar"] { border-radius: 20px; }
+#main-view h1, #main-view h2 { font-family: Georgia, "Palatino Linotype", serif !important; font-weight: 700 !important; }

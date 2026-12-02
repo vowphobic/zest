@@ -1,0 +1,3 @@
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 16px !important; }
+[data-testid="root"] > div { gap: 10px !important; padding: 8px 10px 10px !important; }#main-view h1, #main-view h2 { font-weight: 700 !important; letter-spacing: -0.01em; }
+[data-testid="card-image"], [data-testid="entity-image"] { border-radius: 12px !important; }

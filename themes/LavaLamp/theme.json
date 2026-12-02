@@ -1,0 +1,1 @@
+{ "name": "Lava Lamp", "description": "Big soft blobs of colour slowly floating and melting into each other behind glass.", "author": "Zest", "tags": ["Live", "Colorful", "Retro"], "live": { "scene": "lava", "useScheme": true, "glass": 38 } }

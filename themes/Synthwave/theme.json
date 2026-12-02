@@ -1,0 +1,1 @@
+{ "name": "Synthwave", "description": "Retro 80s outrun: a glowing striped sun over a neon grid that rolls toward you, with neon-lit panels.", "author": "Zest", "tags": ["Live", "Retro", "Neon"], "live": { "scene": "synthwave", "useScheme": true, "glass": 45 } }

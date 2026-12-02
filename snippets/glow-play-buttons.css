@@ -1,0 +1,5 @@
+/*
+ @name Glowing Play Buttons
+ @description Adds a soft glow in the accent color to green play buttons.
+*/
+[data-testid="play-button"] { box-shadow: 0 0 18px rgba(30, 215, 96, .55) !important; }

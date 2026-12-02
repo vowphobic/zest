@@ -1,0 +1,6 @@
+/*
+ @name Round Player Cover
+ @description Makes the album art in the player bar a circle.
+*/
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"],
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-container"] { border-radius: 50% !important; }

@@ -1,0 +1,2 @@
+#Desktop_LeftSidebar_Id > nav > div, #main-view .main-view-container, #Desktop_PanelContainer_Id { box-shadow: inset 0 0 0 1px #1a1a1a !important; }
+aside[data-testid="now-playing-bar"] { border-top: 1px solid #1a1a1a; }

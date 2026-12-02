@@ -1,0 +1,5 @@
+/*
+ @name No Gaps Between Panels
+ @description Panels sit edge to edge with no space around them.
+*/
+[data-testid="root"] > div { gap: 0 !important; padding: 0 !important; }

@@ -1,0 +1,69 @@
+/* ===== Float =====
+   Panels float apart with large rounded corners and shadows; the player
+   bar turns into a floating pill. Colors come from color.ini (--spice-*). */
+
+/* more breathing room between panels */
+[data-testid="root"] > div {
+  gap: 14px !important;
+  padding: 10px 14px 14px !important;
+}
+
+/* the three big panels */
+#Desktop_LeftSidebar_Id,
+#Desktop_LeftSidebar_Id > nav > div,
+#main-view,
+#main-view .main-view-container,
+#Desktop_PanelContainer_Id {
+  border-radius: 20px !important;
+}
+#Desktop_LeftSidebar_Id,
+#main-view,
+#Desktop_PanelContainer_Id {
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(var(--spice-rgb-text), 0.06);
+}
+
+/* top bar blends into the background */
+#global-nav-bar {
+  background: transparent !important;
+}
+form[role="search"] {
+  border-radius: 999px;
+}
+
+/* floating pill player */
+[data-testid="root"] > div > div:has(> aside[data-testid="now-playing-bar"]) {
+  background: transparent !important;
+}
+aside[data-testid="now-playing-bar"] {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--spice-player) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--spice-rgb-text), 0.08);
+}
+aside[data-testid="now-playing-bar"] [data-testid="cover-art-image"] {
+  border-radius: 50% !important;
+}
+
+/* softer cards and covers */
+[data-testid="card-image"],
+[data-testid="entity-image"],
+[data-testid="shortcut-image"] {
+  border-radius: 14px !important;
+}
+[data-testid="component-shelf"] [role="group"],
+[data-testid="grid-container"] [role="group"] {
+  border-radius: 16px;
+}
+
+/* glowing accent play buttons */
+[data-testid="play-button"] {
+  box-shadow: 0 6px 20px rgba(var(--spice-rgb-button), 0.45) !important;
+}
+
+/* progress & volume bars in the accent color */
+[data-testid="progress-bar"] {
+  --fg-color: var(--spice-button) !important;
+}

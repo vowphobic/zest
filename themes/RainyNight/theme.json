@@ -1,0 +1,1 @@
+{ "name": "Rainy Night", "description": "Rain streaking down a dark city night with soft street-light glows. Calm and moody.", "author": "Zest", "tags": ["Live", "Calm", "Rain"], "live": { "scene": "rain", "useScheme": true, "glass": 45 } }

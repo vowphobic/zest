@@ -1,0 +1,6 @@
+/*
+ @name Square Corners
+ @description Removes rounded corners from panels and covers for a sharp, boxy look.
+*/
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id,
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 0 !important; }

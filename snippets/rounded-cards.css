@@ -1,0 +1,5 @@
+/*
+ @name Rounded Cards
+ @description Gives every album and playlist cover soft, round corners.
+*/
+[data-testid="card-image"], [data-testid="entity-image"], [data-testid="shortcut-image"] { border-radius: 14px !important; }

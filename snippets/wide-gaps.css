@@ -1,0 +1,5 @@
+/*
+ @name Extra Space Between Panels
+ @description Adds more breathing room around every panel.
+*/
+[data-testid="root"] > div { gap: 16px !important; padding: 16px !important; }

@@ -1,0 +1,69 @@
+/* ===== Glass =====
+   theme.js puts the current album art in --zest-cover. It's blurred across
+   the whole window and every panel becomes frosted glass on top of it. */
+
+/* the backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -80px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--zest-cover, none) center / cover no-repeat, var(--spice-sidebar);
+  filter: blur(70px) brightness(0.5) saturate(1.4);
+  transition: background-image 0.8s ease;
+}
+[data-testid="root"] {
+  position: relative;
+  z-index: 1;
+}
+body,
+[data-testid="root"] > div,
+#global-nav-bar,
+[data-testid="root"] > div > div:has(> aside[data-testid="now-playing-bar"]) {
+  background: transparent !important;
+}
+
+/* everything that normally paints the solid base color turns see-through */
+html.encore-dark-theme,
+html.encore-dark-theme .encore-base-set {
+  --background-base: rgba(var(--spice-rgb-main), 0.42) !important;
+  --background-highlight: rgba(var(--spice-rgb-text), 0.1) !important;
+  --background-press: rgba(var(--spice-rgb-text), 0.06) !important;
+}
+
+/* frosted panels */
+#Desktop_LeftSidebar_Id > nav > div,
+#main-view .main-view-container,
+#Desktop_PanelContainer_Id,
+aside[data-testid="now-playing-bar"] {
+  background: rgba(var(--spice-rgb-main), 0.38) !important;
+  backdrop-filter: blur(28px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+#Desktop_LeftSidebar_Id,
+#Desktop_LeftSidebar_Id > nav > div,
+#main-view,
+#main-view .main-view-container,
+#Desktop_PanelContainer_Id {
+  border-radius: 16px !important;
+}
+#Desktop_LeftSidebar_Id {
+  background: transparent !important;
+}
+aside[data-testid="now-playing-bar"] {
+  border-radius: 16px;
+  padding: 0 10px;
+}
+
+/* frosted search bar */
+form[role="search"] input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* the gradient Spotify paints behind page headers looks muddy on glass */
+#main-view [data-testid="background-image"],
+#main-view .main-view-container__scroll-node-child > div > div:first-child[style*="background-color"] {
+  opacity: 0.35;
+}

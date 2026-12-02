@@ -1,0 +1,5 @@
+/*
+ @name Hide Mini Player Button
+ @description Removes the mini player (picture-in-picture) button from the player bar.
+*/
+[data-testid="pip-toggle-button"] { display: none !important; }

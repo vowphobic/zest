@@ -1,0 +1,5 @@
+/*
+ @name Pill Player Bar
+ @description Rounds the player bar into a pill shape.
+*/
+aside[data-testid="now-playing-bar"] { border-radius: 999px !important; padding: 0 12px; }

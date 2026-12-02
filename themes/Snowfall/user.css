@@ -1,0 +1,2 @@
+#Desktop_LeftSidebar_Id, #Desktop_LeftSidebar_Id > nav > div, #main-view, #main-view .main-view-container, #Desktop_PanelContainer_Id { border-radius: 16px !important; }
+[data-testid="root"] > div { gap: 10px !important; padding: 8px 10px 10px !important; }#main-view h1, #main-view h2 { text-shadow: 0 0 14px rgba(255, 255, 255, 0.25); }

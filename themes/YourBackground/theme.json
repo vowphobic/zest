@@ -1,0 +1,1 @@
+{ "name": "Your Background", "description": "Put your own picture, GIF or video behind Spotify. Pick a file or paste a link, then tune the blur, darkness and how see-through the panels are.", "author": "Zest", "tags": ["Live", "Custom", "GIF"], "customBackground": true, "live": { "scene": "image" } }

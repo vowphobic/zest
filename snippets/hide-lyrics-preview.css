@@ -1,0 +1,5 @@
+/*
+ @name Hide Lyrics Card
+ @description Removes the lyrics preview card from the Now Playing panel on the right.
+*/
+[data-testid="lyrics-npv-section"] { display: none !important; }
