@@ -304,7 +304,11 @@ function Invoke-Apply {
       style       = $(if (Test-Path (Join-Path $_.FullName 'style.css')) { "/zest/apps/$($_.Name)/style.css" } else { '' })
     }
   })
+  # which GitHub version is installed (written by install.ps1); used for "update available"
+  $installPath = Join-Path $Root 'installed.json'
+  $install = if (Test-Path $installPath) { try { Get-Content $installPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $null } } else { $null }
   $manifest = [ordered]@{
+    install    = $install
     extensions = @($extFiles | ForEach-Object { Get-AddonInfo $_ })
     themes     = $themeEntries
     snippets   = $snippets

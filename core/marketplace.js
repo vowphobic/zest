@@ -586,9 +586,17 @@ a.zm-btn{text-decoration:none;display:inline-block}
       el("div", { class: "zm-panel" }, el("h3", {}, "Restore a backup"), box, el("div", {}, el("button", { class: "zm-btn ghost", on: { click: doImport } }, "Import"))),
       el("div", { class: "zm-panel" }, el("h3", {}, "Reset"), el("p", {}, "Turns everything off except the ad blocker and goes back to Spotify's normal look. Your own color schemes are kept."),
         el("div", {}, el("button", { class: "zm-btn danger", on: { click: reset } }, "Reset Zest"))),
+      el("div", { class: "zm-panel" }, el("h3", {}, "Updates"),
+        el("p", {}, upd.status === "dev" ? "This copy wasn't installed with the one-line installer, so it can't check GitHub for updates."
+          : upd.status === "available" ? "A newer Zest is on GitHub" + (upd.latest.message ? ": “" + upd.latest.message + "”" : ".") + " Open PowerShell and type: zest update"
+          : upd.status === "current" ? "You have the newest Zest."
+          : upd.status === "error" ? "Couldn't check: " + upd.error : "Not checked yet."),
+        el("div", { class: "zm-actions", style: "margin-top:0" },
+          inst && inst.sha ? el("button", { class: "zm-btn ghost", on: { click: async (e) => { e.currentTarget.textContent = "Checking…"; await checkForUpdate(true); render(); Z.toast(upd.status === "available" ? "Update available" : upd.status === "current" ? "You're up to date" : "Couldn't check right now"); } } }, "Check for updates") : null,
+          upd.status === "available" ? el("button", { class: "zm-btn", on: { click: async () => Z.toast((await copyText(UPDATE_CMD)) ? "Copied “zest update”. Paste it in PowerShell." : "Type: zest update", 4000) } }, "Copy update command") : null)),
       el("div", { class: "zm-panel" }, el("h3", {}, "About"),
         el("div", { class: "zm-kv" },
-          el("span", {}, "Zest"), el("b", {}, Z.version),
+          el("span", {}, "Zest"), el("b", {}, Z.version + (inst && inst.sha ? " (" + inst.sha.slice(0, 7) + ")" : "")),
           el("span", {}, "Spotify"), el("b", {}, (Z.Platform && Z.Platform.version) || "unknown"),
           el("span", {}, "Spotify hook"), el("b", {}, globalThis.__zest_platform ? "connected" : "not connected"),
           el("span", {}, "Available"), el("b", {}, manifest.extensions.length + " extensions, " + manifest.themes.length + " themes, " + manifest.snippets.length + " snippets")),
@@ -720,6 +728,9 @@ a.zm-btn{text-decoration:none;display:inline-block}
           icon(svg), label, el("span", { class: "zm-count" }, String(c[id]))))),
       needsReload() ? el("div", { class: "zm-banner", role: "status" }, el("span", {}, extPending() ? "Reload Spotify to finish installing or removing extensions." : "Reload Spotify to fully remove the previous theme's effects."),
         el("button", { on: { click: () => location.reload() } }, "Reload now")) : null,
+      upd.status === "available" ? el("div", { class: "zm-banner", role: "status", style: "background:#3ddc84;color:#000" },
+        el("span", {}, "Zest update available" + (upd.latest.message ? ": “" + upd.latest.message + "”" : "") + ". Open PowerShell and type: zest update"),
+        el("button", { style: "background:#000;color:#3ddc84", on: { click: async () => Z.toast((await copyText(UPDATE_CMD)) ? "Copied “zest update”. Paste it in PowerShell." : "Type: zest update", 4000) } }, "Copy command")) : null,
       st.editing ? viewEditor()
         : st.tab === "settings" ? viewSettings()
         : st.tab === "themes" ? (st.detail ? viewThemeDetail() : viewThemes())
@@ -768,6 +779,60 @@ a.zm-btn{text-decoration:none;display:inline-block}
     render(true);
   }
 
+  // ------------------------------------------------------------------ update check
+  // install.ps1 saves which GitHub commit is installed; here we ask GitHub (at most every
+  // 6 hours) for the newest one and tell the user to run "zest update" when it differs.
+  const UPD_KEY = "zest:update-check", DISMISS_KEY = "zest:update-dismissed";
+  const inst = manifest.install || null;
+  const upd = { status: inst && inst.sha ? "unknown" : "dev", latest: null, error: "" };
+  async function checkForUpdate(force) {
+    if (!inst || !inst.sha || !inst.repo) { upd.status = "dev"; return upd; }
+    let c = null;
+    try { c = JSON.parse(localStorage.getItem(UPD_KEY) || "null"); } catch {}
+    if (force || !c || Date.now() - c.at > 6 * 3600e3) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${inst.repo}/commits/${inst.branch || "main"}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(r.status === 403 ? "GitHub is busy, try again later" : "GitHub returned " + r.status);
+        const j = await r.json();
+        c = { at: Date.now(), sha: j.sha, message: String((j.commit && j.commit.message) || "").split("\n")[0], date: j.commit && j.commit.committer && j.commit.committer.date };
+        localStorage.setItem(UPD_KEY, JSON.stringify(c));
+      } catch (e) { upd.status = "error"; upd.error = e.message || String(e); return upd; }
+    }
+    upd.latest = c;
+    upd.status = c.sha === inst.sha ? "current" : "available";
+    const b = document.getElementById("zest-btn");
+    if (b) b.classList.toggle("zm-has-update", upd.status === "available");
+    return upd;
+  }
+  const UPDATE_CMD = "zest update";
+  function showUpdateNotice() {
+    if (document.getElementById("zest-update")) return;
+    const box = el("div", { id: "zest-update", role: "status" },
+      el("div", { class: "zu-icon", html: I.logo }),
+      el("div", { class: "zu-text", title: upd.latest.message ? "What's new: " + upd.latest.message : "" },
+        el("b", {}, "Zest update available"),
+        el("span", {}, "Open PowerShell and type ", el("code", {}, UPDATE_CMD))),
+      el("button", { class: "zu-btn", on: { click: async () => { Z.toast((await copyText(UPDATE_CMD)) ? "Copied “" + UPDATE_CMD + "”. Paste it in PowerShell." : "Type: " + UPDATE_CMD, 4000); } } }, "Copy command"),
+      el("button", { class: "zu-later", on: { click: () => { localStorage.setItem(DISMISS_KEY, upd.latest.sha); box.remove(); } } }, "Later"));
+    document.body.append(box);
+  }
+  const updateCss = `
+#zest-update{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10040;display:flex;align-items:center;gap:12px;max-width:min(760px,92vw);padding:8px 8px 8px 10px;
+  border-radius:999px;background:rgba(14,14,18,.92);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 40px rgba(0,0,0,.5);font-family:inherit;animation:zu-in .45s cubic-bezier(.22,1,.36,1)}
+@keyframes zu-in{from{opacity:0;transform:translate(-50%,-14px)}}
+#zest-update .zu-icon{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0b1a07;background:linear-gradient(135deg,#c6f36b,#3ddc84)}
+#zest-update .zu-icon svg{width:16px;height:16px}
+#zest-update .zu-text{display:flex;flex-direction:column;min-width:0;font-size:12.5px;line-height:1.35}
+#zest-update .zu-text b{font-size:13.5px}
+#zest-update .zu-text span{color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zest-update code{font-family:Consolas,monospace;font-weight:700;color:#fff;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px}
+#zest-update .zu-btn{flex:0 0 auto;border:0;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;background:#3ddc84;color:#000}
+#zest-update .zu-later{flex:0 0 auto;border:0;border-radius:999px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;background:none;color:rgba(255,255,255,.7)}
+#zest-update .zu-later:hover{color:#fff}
+#zest-btn.zm-has-update::before{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 2px var(--background-base,#121212)}`;
+  Z.updates = { check: checkForUpdate, state: () => upd, show: showUpdateNotice };
+
   // ------------------------------------------------------------------ boot
   function start() {
     // The Marketplace button sits right next to Spotify's Home button, same size, like Spicetify's.
@@ -775,7 +840,15 @@ a.zm-btn{text-decoration:none;display:inline-block}
     const btnCss = `
 #zest-btn.on{color:var(--essential-bright-accent,#1ed760) !important;background:var(--background-elevated-highlight,#2a2a2a) !important}
 #zest-btn.on::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}`;
-    document.head.append(el("style", { id: "zest-market-style" }, css + btnCss));
+    document.head.append(el("style", { id: "zest-market-style" }, css + btnCss + updateCss));
+    // check for a newer Zest a little after Spotify has started, then every 6 hours
+    const runCheck = async () => {
+      const u = await checkForUpdate();
+      if (u.status === "available" && localStorage.getItem(DISMISS_KEY) !== u.latest.sha) showUpdateNotice();
+      if (page) render();
+    };
+    setTimeout(runCheck, 15000);
+    setInterval(runCheck, 6 * 3600e3);
     Z.topbar.add({ id: "zest-btn", title: "Marketplace (Ctrl+Alt+Z)", svg: I.marketIcon, placement: "nav", onClick: () => open() });
     // one button per custom app, next to the Marketplace
     for (const a of Z.apps.list()) {

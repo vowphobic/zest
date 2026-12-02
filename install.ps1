@@ -54,6 +54,14 @@
     New-Item -ItemType Directory -Force $app | Out-Null
     Copy-Item (Join-Path $src.DirectoryName '*') $app -Recurse -Force
     Get-ChildItem $app -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
+    # remember exactly which GitHub version this is, so Zest can tell when there's a newer one
+    if (-not $env:ZEST_ZIP) {
+      try {
+        $c = Invoke-RestMethod -UseBasicParsing "https://api.github.com/repos/$repo/commits/$branch" -Headers @{ 'User-Agent' = 'zest-installer' }
+        [ordered]@{ repo = $repo; branch = $branch; sha = $c.sha; message = ($c.commit.message -split "`n")[0]; installedAt = (Get-Date).ToString('o') } |
+          ConvertTo-Json | Set-Content (Join-Path $app 'installed.json') -Encoding UTF8
+      } catch { Say "couldn't read the version number from GitHub (update checks will be skipped)" 'Yellow' }
+    }
     Say "installed to $app"
   } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
